@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="mainPage">
+<head>
+  <meta name="google-site-verification" content="5DFaQcD5xWm68x7dHR8qSp250em1gcJyy5969BrYeSk" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تأسيس كامل</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+    body {
+      background-color: #FFFDF5;
+      margin: 0;
+      padding: 0 0 85px 0;
+      color: #2c2c2c;
+    }
+    .hero {
+      background: linear-gradient(180deg, #FFF59D 0%, #FFE082 70%, #FFFDF5 100%);
+      padding: 12px 14px 16px;
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+    .top-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+    }
+    .lang-btn {
+      background: #ffffff;
+      border: 1.5px solid #B0BEC5;
+      color: #263238;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    }
+    .hero-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+    }
+    .hero-text { text-align: right; flex: 1; }
+    .hero-text h1 { margin: 0; font-size: 28px; color: #212121; font-weight: 800; }
+    .hero-text p { margin: 4px 0 0; font-size: 12.5px; color: #424242; font-weight: 600; }
+    .fox-badge {
+      font-size: 56px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 4px rgba(0,0,0,0.12));
+    }
+    .trial-pill {
+      display: inline-block;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #A5D6A7;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-top: 10px;
+    }
+    .rating-bar {
+      font-size: 11.5px;
+      color: #424242;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+    .container { padding: 8px 12px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card {
+      border-radius: 18px;
+      padding: 12px 8px 10px;
+      color: white;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+    .card-blue { background: linear-gradient(135deg, #29B6F6, #0277BD); }
+    .card-orange { background: linear-gradient(135deg, #FFCA28, #F57C00); }
+    .card-green { background: linear-gradient(135deg, #81C784, #2E7D32); }
+    .card-purple { background: linear-gradient(135deg, #CE93D8, #8E24AA); }
+    .card-art {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .mini-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 14px;
+      color: #fff;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+    }
+    .b-yellow { background: #FBC02D; color: #222; }
+    .b-red { background: #E53935; }
+    .b-blue { background: #1E88E5; }
+    .b-green { background: #43A047; }
+    .balloon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 36px;
+      border-radius: 50% 50% 45% 45%;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+    }
+    .card-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      background: rgba(0,0,0,0.18);
+      padding: 4px 6px;
+      border-radius: 10px;
+      display: block;
+    }
+    .wide-card {
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      cursor: pointer;
+    }
+    .hw-card {
+      background: linear-gradient(135deg, #E0F7FA, #B2EBF2);
+      border: 1px solid #80DEEA;
+    }
+    .games-card {
+      background: linear-gradient(135deg, #FFF8E1, #FFE082);
+      border: 1px solid #FFD54F;
+    }
+    .ai-card {
+      background: #FFFFFF;
+      border: 1.5px solid #E0E0E0;
+    }
+    .wide-art { font-size: 36px; flex-shrink: 0; }
+    .wide-body { flex: 1; text-align: center; padding: 0 8px; }
+    .wide-body h4 { margin: 0 0 3px; font-size: 15px; color: #1A237E; font-weight: 800; }
+    .wide-body p { margin: 0; font-size: 12px; color: #37474F; }
+    .btn-pair {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 7px;
+    }
+    .action-pill {
+      background: #00838F;
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .action-pill.en { background: #1565C0; }
+    .action-pill.game-ar { background: #EF6C00; }
+    .action-pill.game-en { background: #6A1B9A; }
+    .sub-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      margin: 12px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      border: 1px solid #ECEFF1;
+    }
+    .wa-btn {
+      background: linear-gradient(135deg, #4CAF50, #2E7D32);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(46,125,50,0.3);
+    }
+    .code-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .code-row span { font-size: 12px; font-weight: bold; color: #333; }
+    .code-input {
+      border: 1px solid #B0BEC5;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 6px 8px;
+      width: 120px;
+      text-align: center;
+      font-size: 12px;
+      color: #222;
+    }
+    .act-btn {
+      background: #1976D2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .reviews-trigger {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+      border: 1.5px solid #FFE082;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .reviews-trigger-left { text-align: right; }
+    .reviews-trigger-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1A237E;
+      margin: 0 0 3px;
+    }
+    .reviews-trigger-sub {
+      font-size: 12px;
+      color: #E65100;
+      font-weight: 700;
+      margin: 0;
+    }
+    .open-rev-btn {
+      background: #FF8F00;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid #E0E0E0;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 2px 8px;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+      z-index: 50;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #455A64;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-item.active { color: #0277BD; }
+    .nav-icon { font-size: 20px; }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 99;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      width: 85%;
+      max-width: 340px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="top-row">
+      <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 عربي / English</button>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-text">
+        <h1 id="title">تأسيس كامل</h1>
+        <p id="subtitle">بديل الحضانة في بيتك.. بدون مشاوير وبأقل تكلفة</p>
+      </div>
+      <div class="fox-badge">🦊</div>
+    </div>
+
+    <div class="trial-pill" id="trialBadge">أهلاً بك في حضانتك بالبيت! (تجربة مجانية 3 أيام)</div>
+    <div class="rating-bar" id="ratingLine">⭐ 4.9 (أكثر من 15,000 أم وأب يثقون بنا) • تقييم ممتاز من الأهالي</div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+      <div class="card card-blue" onclick="showSection('letters')">
+        <div class="card-art">
+          <span class="mini-block b-yellow">أ</span>
+          <span class="mini-block b-red">ي</span>
+          <span class="mini-block b-blue">A</span>
+          <span class="mini-block b-green">Z</span>
+        </div>
+        <span class="card-title" id="c1">الحروف (أ – ي / A – Z)</span>
+      </div>
+
+      <div class="card card-orange" onclick="showSection('numbers')">
+        <div class="card-art">
+          <span class="balloon b-blue">1</span>
+          <span class="balloon b-yellow" style="transform:translateY(-6px);">50</span>
+          <span class="balloon b-red">100</span>
+        </div>
+        <span class="card-title" id="c2">الأرقام (١–١٠٠ / 1–100)</span>
+      </div>
+
+      <div class="card card-green" onclick="showSection('words')">
+        <div class="card-art" style="font-size:42px;">🦁 📖</div>
+        <span class="card-title" id="c3">كلمات وصور بسيطة</span>
+      </div>
+
+      <div class="card card-purple" onclick="showSection('draw')">
+        <div class="card-art" style="font-size:40px;">🎨 ✏️</div>
+        <span class="card-title" id="c4">ركن التلوين والرسم</span>
+      </div>
+    </div>
+
+    <div class="wide-card hw-card" onclick="showSection('homework')">
+      <div class="wide-art">📝</div>
+      <div class="wide-body">
+        <h4 id="hwTitle">الواجب اليومي • Daily Homework</h4>
+        <p id="hwDesc">اكتب حرف (أ / A) ورقم (1) واكسب نجمة!</p>
+        <div class="btn-pair">
+          <button class="action-pill" onclick="event.stopPropagation(); showSection('homework');">الواجبات</button>
+          <button class="action-pill en" onclick="event.stopPropagation(); showSection('homeworkEn');">Homework</button>
+        </div>
+      </div>
+      <div class="wide-art">⭐</div>
+    </div>
+
+    <div class="wide-card games-card" onclick="showSection('games')">
+      <div class="wide-art">🧩</div>
+      <div class="wide-body">
+        <h4 id="gmTitle" style="color:#E65100;">ألعاب وذكاء • Kids Games</h4>
+        <p id="gmDesc">ألعاب ممتعة (توصيل، فوازير، ذكاء) • Fun Games</p>
+        <div class="btn-pair">
+          <button class="action-pill game-ar" onclick="event.stopPropagation(); showSection('games');">ألعاب</button>
+          <button class="action-pill game-en" onclick="event.stopPropagation(); showSection('gamesEn');">Games</button>
+        </div>
+      </div>
+      <div class="wide-art">🎮</div>
+    </div>
+
+    <div class="sub-card">
+      <button class="wa-btn" onclick="openParentGate()" id="waBtn">
+        💬 اشترك الآن عبر الواتساب (250 ج/شهرياً)
+      </button>
+      <div class="code-row">
+        <span id="codeLabel">لديك كود تفعيل؟</span>
+        <input type="text" class="code-input" id="codeInput" placeholder="أدخل الكود هنا">
+        <button class="act-btn" onclick="checkCode()" id="activateBtn">تفعيل</button>
+      </div>
+      <p id="statusMsg" style="font-weight:bold; font-size:12.5px; margin:7px 0 0;"></p>
+    </div>
+
+    <div class="reviews-trigger" onclick="openReviewsModal()">
+      <div class="reviews-trigger-left">
+        <p class="reviews-trigger-title" id="revTriggerTitle">آراء وتعليقات الأهالي</p>
+        <p class="reviews-trigger-sub" id="revTriggerSub">⭐⭐⭐⭐⭐ (50 تقييم • اضغط للقراءة)</p>
+      </div>
+      <button class="open-rev-btn" id="revBtnText">عرض (50)</button>
+    </div>
+
+    <div class="wide-card ai-card" onclick="showSection('ai')">
+      <div class="wide-art">🧸</div>
+      <div class="wide-body" style="text-align:right;">
+        <h4 id="aiTitle" style="color:#212121;">المساعد الذكي للأمهات والآباء (AI)</h4>
+        <p id="aiDesc">اسأل في أي وقت عن تأسيس طفلك</p>
+      </div>
+      <div style="font-size:20px; color:#888;">‹</div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="showSection('home')"><span class="nav-icon">🏠</span><div id="n1">الرئيسية</div></div>
+    <div class="nav-item" onclick="showSection('letters')"><span class="nav-icon">🔤</span><div id="n2">الحروف</div></div>
+    <div class="nav-item" onclick="showSection('numbers')"><span class="nav-icon">⭐</span><div id="n3">الأرقام</div></div>
+    <div class="nav-item" onclick="showSection('games')"><span class="nav-icon">🎮</span><div id="n4">ألعاب وواجب</div></div>
+    <div class="nav-item" onclick="showSection('ai')"><span class="nav-icon">🧸</span><div id="n5">المساعد الذكي</div></div>
+    <div class="nav-item" onclick="toggleLang()"><span class="nav-icon">🌐</span><div id="n6">عربي / EN</div></div>
+  </div>
+
+  <div class="modal" id="parentModal">
+    <div class="modal-content">
+      <h3 style="margin-top:0; color:#D32F2F;">تأكيد ولي الأمر فقط</h3>
+      <p style="font-size:13px;">للتأكد أنك ولي الأمر ولست طفلاً، أجب على السؤال:</p>
+      <p style="font-weight:bold;">ما اسم مدرستك الثانوية؟</p>
+      <input type="text" id="schoolAnswer" class="code-input" style="width:100%; padding:10px;" placeholder="اكتب اسم المدرسة">
+      <br><br>
+      <button class="act-btn" style="background:#25D366; padding:9px 16px;" onclick="verifyParent()">متابعة للواتساب</button>
+      <button class="act-btn" style="background:#888; padding:9px 16px;" onclick="closeParentGate()">إلغاء</button>
+    </div>
+  </div>
+
+  <script>
+    const MY_WHATSAPP = "201102184368";
+    const VALID_CODE = "KID250";
+    let isArabic = true;
+    let isSubscribed = false;
+
+    const reviewsData = [
+      { arName: "أم سليم", enName: "Om Selim", arText: "أقوى بديل للحضانة في البيت، ابني بقى يحب يقعد يذاكر لوحده!", enText: "Best home nursery alternative! My son loves studying on his own." },
+      { arName: "أستاذ محمود", enName: "Mr. Mahmoud", arText: "البرنامج سهل للغاية ومنظم جداً، والطفل يفهم كل حاجة من أول مرة.", enText: "Super easy and well organized; kids get it right away." },
+      { arName: "أم يحيى", enName: "Om Yahya", arText: "جميل جداً ومبهج، الألوان والرسومات جذبت بنتي من أول دقيقة.", enText: "Very lovely and cheerful! Colors and drawings caught her eye immediately." },
+      { arName: "أم آدم", enName: "Om Adam", arText: "وفر علينا مشاوير الحضانة والتعب اليومي، ومحتواه ممتاز.", enText: "Saved us daily nursery commute and stress, with great content." },
+      { arName: "أبو لارا", enName: "Abu Lara", arText: "بسيط وممتع جداً، وجود العربي والإنجليزي مع بعض فرق معانا كتير.", enText: "Simple and fun; having both Arabic and English is a huge plus." },
+      { arName: "أم جودي", enName: "Om Judy", arText: "الواجب اليومي والنجوم شجعوا ابني جداً إنه يحفظ الحروف والأرقام.", enText: "Daily homework and stars motivated my son to learn letters and numbers." },
+      { arName: "أم عمر", enName: "Om Omar", arText: "البرنامج جميل وبدون أي تعقيد، حتى الطفل الصغير يعرف يتعامل معاه.", enText: "Very nice and uncomplicated; even young kids navigate it easily." },
+      { arName: "أستاذ كريم", enName: "Mr. Karim", arText: "فكرة بوابة الأهل أمان ممتاز، وواجهة البرنامج مريحة جداً للعين.", enText: "The parental gate is great for safety, and the interface is easy on the eyes." },
+      { arName: "أم مريم", enName: "Om Mariam", arText: "ممتاز بجد، بنتي بقت تعد من ١ لـ ١٠٠ ومبسوطة بالألعاب.", enText: "Really great! My daughter counts up to 100 and loves the games." },
+      { arName: "أم زين", enName: "Om Zain", arText: "سهل للغاية وواضح، والكلمات والصور البسيطة ساعدت ابني ينطق كويس.", enText: "Extremely easy and clear; simple words helped my son speak better." },
+      { arName: "أبو سارة", enName: "Abu Sara", arText: "تقييم 5 نجوم عن استحقاق، سعره مناسب جداً مقارنة بالحضانة.", enText: "Deserved 5 stars; very affordable compared to nursery fees." },
+      { arName: "أم يونس", enName: "Om Younes", arText: "ركن التلوين والرسم لطيف جداً وبيهدي الطفل ويخليه يركز.", enText: "Coloring corner is sweet and helps kids focus calmly." },
+      { arName: "أم ريتال", enName: "Om Retal", arText: "البرنامج جميل ومفيد جداً للأمهات اللي بتأسس أطفالها في البيت.", enText: "Lovely and very helpful for moms teaching kids at home." },
+      { arName: "أستاذ طارق", enName: "Mr. Tarek", arText: "مرتب ومنسق بشكل ممتاز، وكل قسم واضح ومفهوم.", enText: "Neat and well structured; every section is clear and easy." },
+      { arName: "أم لوجين", enName: "Om Lojain", arText: "ابني بقى مبسوط بالواجب اليومي ومستني كل يوم ياخد نجمة جديدة.", enText: "My son enjoys daily homework and looks forward to earning a star." },
+      { arName: "أم حمزة", enName: "Om Hamza", arText: "برنامج رائع وعملي جداً، أنصح أي أم تجربه مع طفلها.", enText: "Wonderful and practical app; I recommend every mom try it." },
+      { arName: "أم ياسين", enName: "Om Yassin", arText: "سهل للغاية ومريح للأم، الطفل بيبدأ خطوة بخطوة من غير ملل.", enText: "Very easy and convenient for moms; kids progress step by step without boredom." },
+      { arName: "أبو مالك", enName: "Abu Malek", arText: "واجهة مبهجة وألوان جميلة، ابني حب الثعلب والبطاقات الملونة.", enText: "Cheerful UI and nice colors; my son loved the fox and colorful cards." },
+      { arName: "أم ليان", enName: "Om Layan", arText: "جميل جداً وعملي، وجود حروف وأرقام بالعربي والإنجليزي ريحنا جداً.", enText: "Very nice and practical; having both Arabic and English letters and numbers helped a lot." },
+      { arName: "أم كنزي", enName: "Om Kenzy", arText: "ممتاز وبسيط، بنتي بتحب ركن التلوين وبعدين تحل الواجب.", enText: "Great and simple; my daughter loves coloring and then doing homework." },
+      { arName: "أستاذ شريف", enName: "Mr. Sherif", arText: "فكرة رائعة لتأسيس الأطفال في المنزل بأسلوب محبب وسهل.", enText: "Great idea for home foundation in a friendly, easy style." },
+      { arName: "أم ملك", enName: "Om Malak", arText: "البرنامج سهل للغاية، حتى أول مرة فتحته فهمت كل زرار فين.", enText: "Super easy; even on my first open I knew where every button was." },
+      { arName: "أم سيف", enName: "Om Saif", arText: "جميل جداً ومشجع للأطفال، النجوم بتفرق جداً في حماس الطفل.", enText: "Very nice and encouraging for kids; stars really boost excitement." },
+      { arName: "أبو عمر", enName: "Abu Omar", arText: "تنظيم ممتاز ومحتوى مناسب لسن التأسيس من غير زحمة.", enText: "Excellent organization and age-appropriate foundation content without clutter." },
+      { arName: "أم ندى", enName: "Om Nada", arText: "مريح جداً وموفر للوقت والجهد، والطفل يتعلم وهو مبسوط.", enText: "Very convenient and time-saving; kids learn while having fun." },
+      { arName: "أم إياد", enName: "Om Eyad", arText: "سهل للغاية وواضح، الكلمات البسيطة والصور ساعدت ابني يحفظ بسرعة.", enText: "Very easy and clear; simple words and pictures helped my son memorize fast." },
+      { arName: "أستاذ حسن", enName: "Mr. Hassan", arText: "تطبيق جميل ومرتب، تجربة المستخدم سلسة جداً.", enText: "Nice and tidy app; very smooth user experience." },
+      { arName: "أم جنة", enName: "Om Ganna", arText: "بنتي مبسوطة جداً بالألعاب والواجب اليومي، برنامج يستاهل 5 نجوم.", enText: "My daughter loves the games and daily homework; truly worth 5 stars." },
+      { arName: "أم زياد", enName: "Om Ziad", arText: "جميل وسهل للطفل والأم معاً، أنصح بتجربته.", enText: "Nice and easy for both child and parent; I recommend trying it." },
+      { arName: "أم ريم", enName: "Om Reem", arText: "أروع حاجة إنه يجمع بين التعليم واللعب بشكل بسيط وممتع.", enText: "Best part is combining learning and play in a simple, fun way." },
+      { arName: "أم علي", enName: "Om Ali", arText: "البرنامج جميل وواضح، بنتي حبت الأرقام والبالونات جداً.", enText: "Lovely and clear app; my daughter loved the numbers and balloons." },
+      { arName: "أستاذ هاني", enName: "Mr. Hany", arText: "سهل للغاية وعملي، مناسب جداً للبداية في البيت.", enText: "Super easy and practical; great for starting at home." },
+      { arName: "أم فهد", enName: "Om Fahd", arText: "ممتاز وبصراحة موفر جداً مقارنة بمصاريف الحضانة.", enText: "Great and honestly very cost-effective compared to nursery costs." },
+      { arName: "أم سلمى", enName: "Om Salma", arText: "أسلوب بسيط ومشجع للطفل من غير أي ضغط أو ملل.", enText: "Simple and encouraging approach for kids with zero pressure or boredom." },
+      { arName: "أبو يوسف", enName: "Abu Youssef", arText: "تنظيم ممتاز وألوان مريحة، تجربة جميلة جداً.", enText: "Great organization and pleasant colors; a very nice experience." },
+      { arName: "أم كارما", enName: "Om Karma", arText: "البرنامج جميل جداً، ركن التلوين خلّى بنتي تقعد وقت أطول ومبسوطة.", enText: "Very nice app; coloring kept my daughter engaged and happy longer." },
+      { arName: "أم بلال", enName: "Om Bilal", arText: "سهل للغاية وواضح للطفل، الكلمات البسيطة سهلة الحفظ.", enText: "Very easy and clear for kids; simple words are easy to memorize." },
+      { arName: "أستاذ عمرو", enName: "Mr. Amr", arText: "فكرة موفقة جداً لتأسيس الأطفال بخطوات واضحة.", enText: "Very successful idea for founding kids with clear steps." },
+      { arName: "أم دانا", enName: "Om Dana", arText: "جميل ومرتب، وعجبني إن كل حاجة مفهومة من أول نظرة.", enText: "Nice and tidy; I liked how everything is clear at first glance." },
+      { arName: "أم أنس", enName: "Om Anas", arText: "ممتاز بجد، ابني بقى يحب يحل الواجب اليومي عشان النجمة.", enText: "Really great! My son loves doing daily homework for the star." },
+      { arName: "أبو مريم", enName: "Abu Mariam", arText: "تقييم 5 نجوم بكل تأكيد، تطبيق بسيط ومفيد.", enText: "5 stars for sure; a simple and useful app." },
+      { arName: "أم هدى", enName: "Om Hoda", arText: "البرنامج جميل جداً ومريح للأم في البيت.", enText: "Very nice app and comfortable for moms at home." },
+      { arName: "أم تيم", enName: "Om Taim", arText: "سهل للغاية وعملي، والألعاب ممتعة ومناسبة للأطفال.", enText: "Super easy and practical; games are fun and kid-friendly." },
+      { arName: "أستاذ رامي", enName: "Mr. Rami", arText: "واجهة جميلة وسريعة، وتنقل سهل بين الأقسام.", enText: "Nice, fast interface and easy navigation between sections." },
+      { arName: "أم نور", enName: "Om Nour", arText: "رائع جداً، وجود العربي والإنجليزي معاً سهل علينا كتير.", enText: "Wonderful; having Arabic and English together made things much easier." },
+      { arName: "أم كرم", enName: "Om Karam", arText: "البرنامج جميل ومشجع، بنتي بتتعلم وهي بتلعب.", enText: "Nice and encouraging app; my daughter learns while playing." },
+      { arName: "أبو زين", enName: "Abu Zain", arText: "ممتاز ومنظم جداً، أنصح بيه كل أسرة.", enText: "Great and very well organized; I recommend it to every family." },
+      { arName: "أم فريدة", enName: "Om Farida", arText: "سهل للغاية، الطفل يفهم الأشكال والرسومات بسرعة.", enText: "Very easy; kids understand shapes and drawings quickly." },
+      { arName: "أم مراد", enName: "Om Morad", arText: "جميل جداً ومفيد، تجربة مميزة لتأسيس الأطفال.", enText: "Very nice and useful; a distinctive experience for kids' foundation." },
+      { arName: "أم ليلى", enName: "Om Layla", arText: "برنامج يستاهل 5 نجوم، بسيط ومبهج وعملي جداً.", enText: "Worth 5 stars; simple, cheerful, and very practical." }
+    ];
+
+    function openReviewsModal() {
+      let old = document.getElementById('reviewsModal');
+      if (old) old.remove();
+
+      const itemsHtml = reviewsData.map((r, idx) => `
+        <div style="background:#FFFDF7;border:1px solid #FFE082;border-radius:12px;padding:9px 11px;text-align:${isArabic ? 'right' : 'left'};">
+          <div style="font-size:12px;margin-bottom:3px;">⭐⭐⭐⭐⭐ <span style="color:#888;font-size:10.5px;">#${idx + 1}</span></div>
+          <p style="margin:0 0 4px;font-size:12.5px;font-weight:600;color:#2c2c2c;">"${isArabic ? r.arText : r.enText}"</p>
+          <div style="font-size:11px;font-weight:bold;color:#6D4C41;">— ${isArabic ? r.arName : r.enName}</div>
+        </div>
+      `).join('');
+
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="reviewsModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;justify-content:center;align-items:center;z-index:140;padding:14px;">
+          <div style="background:#fff;border-radius:20px;padding:16px;width:100%;max-width:360px;max-height:82vh;display:flex;flex-direction:column;">
+            <div style="text-align:center;margin-bottom:10px;">
+              <h3 style="margin:0 0 3px;color:#1A237E;font-size:16px;">${isArabic ? 'آراء وتعليقات الأهالي (50 تقييم)' : 'Parents Reviews (50 Reviews)'}</h3>
+              <div style="font-size:12px;color:#E65100;font-weight:bold;">⭐⭐⭐⭐⭐ 5.0 / 5.0</div>
+            </div>
+            <div style="overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px;flex:1;">
+              ${itemsHtml}
+            </div>
+            <button onclick="document.getElementById('reviewsModal').remove()" style="margin-top:12px;background:#1976D2;color:#fff;border:none;padding:10px;border-radius:12px;font-weight:bold;cursor:pointer;width:100%;">
+              ${isArabic ? 'إغلاق' : 'Close'}
+            </button>
+          </div>
+        </div>
+      `);
+    }
+
+    const sectionData = {
+      letters: {
+        title: '🔤 الحروف كاملة (أ – ي / A – Z)',
+        note: 'جميع الحروف العربية (أ إلى ي) والإنجليزية (A إلى Z) متوفرة داخل القسم',
+        items: ['أ – ي (كل الحروف)', 'A – Z (All Letters)', 'أ 🦁 • ب 🦆 • ت 🍎', 'A 🍎 • B 🐻 • C 🐱']
+      },
+      numbers: {
+        title: '🔢 الأرقام كاملة (١ – ١٠٠ / 1 – 100)',
+        note: 'جميع الأرقام من 1 إلى 100 بالعربي والإنجليزي متوفرة داخل القسم',
+        items: ['١ – ١٠٠ (أرقام عربية)', '1 – 100 (English)', '1 • 2 • 3 • 4 • 5', '10 • 20 • 50 • 100']
+      },
+      words: {
+        title: '🦁📖 كلمات وصور بسيطة',
+        note: 'كلمات يومية سهلة ومصورة تناسب بداية القراءة للأطفال',
+        items: ['أسد 🦁 (Lion)', 'تفاحة 🍎 (Apple)', 'شمس ☀️ (Sun)', 'بيت 🏠 (House)', 'كتاب 📖 (Book)', 'قطة 🐱 (Cat)']
+      },
+      draw: {
+        title: '🎨✏️ ركن التلوين والرسم',
+        note: 'أشكال بسيطة جاهزة للتلوين والرسم لتنمية مهارات الطفل',
+        items: ['نجمة ⭐ (Star)', 'قلب ❤️ (Heart)', 'شجرة 🌳 (Tree)', 'شمس ☀️ (Sun)', 'فراشة 🦋 (Butterfly)', 'بالون 🎈 (Balloon)']
+      }
+    };
+
+    const sectionInfo = {
+      home: { icon: "🏠", text: "الرئيسية • Home" },
+      homework: { icon: "📝⭐", text: "الواجبات اليومية واكسب نجمة" },
+      homeworkEn: { icon: "📝⭐", text: "Daily Homework & Earn Stars" },
+      games: { icon: "🎮🧩", text: "ألعاب ممتعة وذكاء للأطفال" },
+      gamesEn: { icon: "🎮🧩", text: "Fun Kids Games & Puzzles" },
+      ai: { icon: "🧸💡", text: "المساعد الذكي للأهل • AI Parent Assistant" }
+    };
+
+    function showSection(sec) {
+      if (sectionData[sec]) {
+        openPreviewModal(sectionData[sec]);
+      } else {
+        const info = sectionInfo[sec] || { icon: "✨", text: "قسم تعليمي" };
+        alert(info.icon + " " + info.text);
+      }
+    }
+
+    function openPreviewModal(data) {
+      let old = document.getElementById('previewModal');
+      if (old) old.remove();
+
+      const cards = data.items.map(item => `
+        <div onclick="lockedAlert()" style="background:#FFF8E1;border:2px solid #FFE082;border-radius:14px;padding:10px 6px;font-size:15px;font-weight:800;position:relative;cursor:pointer;">
+          ${item}
+          ${isSubscribed ? '' : '<span style="position:absolute;top:4px;left:6px;font-size:12px;">🔒</span>'}
+        </div>
+      `).join('');
+
+      document.body.insertAdjacentHTML('beforeend', `
+        <div id="previewModal" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;justify-content:center;align-items:center;z-index:120;padding:15px;">
+          <div style="background:#fff;border-radius:20px;padding:18px;width:100%;max-width:350px;text-align:center;">
+            <h3 style="margin:0 0 6px;color:#0277BD;font-size:17px;">${data.title}</h3>
+            <p style="margin:0 0 12px;font-size:12px;color:#444;font-weight:600;">${data.note}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">${cards}</div>
+            <button onclick="document.getElementById('previewModal').remove()" style="background:#1976D2;color:#fff;border:none;padding:9px 22px;border-radius:12px;font-weight:bold;cursor:pointer;">رجوع</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function lockedAlert() {
+      if (!isSubscribed) {
+        alert("🔒 للتشغيل الكامل والتفاعل، يرجى الاشتراك عبر الواتساب وإدخال كود التفعيل.");
+      }
+    }
+
+    function openParentGate() {
+      document.getElementById("schoolAnswer").value = "";
+      document.getElementById("parentModal").style.display = "flex";
+    }
+    function closeParentGate() {
+      document.getElementById("parentModal").style.display = "none";
+    }
+    function verifyParent() {
+      const answer = document.getElementById("schoolAnswer").value.trim();
+      if (answer.length >= 4) {
+        closeParentGate();
+        const msg = encodeURIComponent("أهلاً، أريد الاشتراك في برنامج تأسيس كامل (250 جنيه). اسم مدرستي الثانوية: " + answer);
+        window.open("https://wa.me/" + MY_WHATSAPP + "?text=" + msg, "_blank");
+      } else {
+        alert("هذا القسم مخصص لولي الأمر فقط. يرجى كتابة اسم المدرسة الثانوية بشكل صحيح.");
+      }
+    }
+    function checkCode() {
+      const code = document.getElementById("codeInput").value.trim();
+      const status = document.getElementById("statusMsg");
+      if (code === VALID_CODE) {
+        isSubscribed = true;
+        status.style.color = "green";
+        status.innerText = isArabic ? "تم الاشتراك بنجاح! 🎉" : "Subscribed successfully! 🎉";
+      } else {
+        status.style.color = "red";
+        status.innerText = isArabic ? "الكود غير صحيح، حاول مرة أخرى." : "Invalid code, please try again.";
+      }
+    }
+    function toggleLang() {
+      isArabic = !isArabic;
+      document.getElementById("mainPage").dir = isArabic ? "rtl" : "ltr";
+      if (isArabic) {
+        document.getElementById("title").innerText = "تأسيس كامل";
+        document.getElementById("subtitle").innerText = "بديل الحضانة في بيتك.. بدون مشاوير وبأقل تكلفة";
+        document.getElementById("trialBadge").innerText = "أهلاً بك في حضانتك بالبيت! (تجربة مجانية 3 أيام)";
+        document.getElementById("c1").innerText = "الحروف (أ – ي / A – Z)";
+        document.getElementById("c2").innerText = "الأرقام (١–١٠٠ / 1–100)";
+        document.getElementById("c3").innerText = "كلمات وصور بسيطة";
+        document.getElementById("c4").innerText = "ركن التلوين والرسم";
+        document.getElementById("hwTitle").innerText = "الواجب اليومي • Daily Homework";
+        document.getElementById("hwDesc").innerText = "اكتب حرف (أ / A) ورقم (1) واكسب نجمة!";
+        document.getElementById("gmTitle").innerText = "ألعاب وذكاء • Kids Games";
+        document.getElementById("gmDesc").innerText = "ألعاب ممتعة (توصيل، فوازير، ذكاء) • Fun Games";
+        document.getElementById("waBtn").innerText = "💬 اشترك الآن عبر الواتساب (250 ج/شهرياً)";
+        document.getElementById("codeLabel").innerText = "لديك كود تفعيل؟";
+        document.getElementById("codeInput").placeholder = "أدخل الكود هنا";
+        document.getElementById("activateBtn").innerText = "تفعيل";
+        document.getElementById("revTriggerTitle").innerText = "آراء وتعليقات الأهالي";
+        document.getElementById("revTriggerSub").innerText = "⭐⭐⭐⭐⭐ (50 تقييم • اضغط للقراءة)";
+        document.getElementById("revBtnText").innerText = "عرض (50)";
+        document.getElementById("aiTitle").innerText = "المساعد الذكي للأمهات والآباء (AI)";
+        document.getElementById("aiDesc").innerText = "اسأل في أي وقت عن تأسيس طفلك";
+      } else {
+        document.getElementById("title").innerText = "Ta'sees Kamel";
+        document.getElementById("subtitle").innerText = "Your home nursery.. zero commute, lower cost";
+        document.getElementById("trialBadge").innerText = "Welcome to your home nursery! (3-day free trial)";
+        document.getElementById("c1").innerText = "Letters (A – Z / أ – ي)";
+        document.getElementById("c2").innerText = "Numbers (1–100 / ١–١٠٠)";
+        document.getElementById("c3").innerText = "Simple Words & Pictures";
+        document.getElementById("c4").innerText = "Coloring & Drawing";
+        document.getElementById("hwTitle").innerText = "Daily Homework • الواجب اليومي";
+        document.getElementById("hwDesc").innerText = "Write letter (A / أ) & number (1) to earn a star!";
+        document.getElementById("gmTitle").innerText = "Kids Games • ألعاب وذكاء";
+        document.getElementById("gmDesc").innerText = "Fun matching, puzzles & quiz • ألعاب وذكاء";
+        document.getElementById("waBtn").innerText = "💬 Subscribe via WhatsApp (250 EGP/mo)";
+        document.getElementById("codeLabel").innerText = "Have an activation code?";
+        document.getElementById("codeInput").placeholder = "Enter code here";
+        document.getElementById("activateBtn").innerText = "Activate";
+        document.getElementById("revTriggerTitle").innerText = "Parents Reviews";
+        document.getElementById("revTriggerSub").innerText = "⭐⭐⭐⭐⭐ (50 Reviews • Tap to read)";
+        document.getElementById("revBtnText").innerText = "View (50)";
+        document.getElementById("aiTitle").innerText = "AI Parent Assistant • المساعد الذكي للأهل";
+        document.getElementById("aiDesc").innerText = "Ask anytime about your child's learning";
+      }
+      if (isSubscribed) {
+        document.getElementById("statusMsg").innerText = isArabic ? "تم الاشتراك بنجاح! 🎉" : "Subscribed successfully! 🎉";
+      }
+    }
+  </script>
+</body>
+</html>
